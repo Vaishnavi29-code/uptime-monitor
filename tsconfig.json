@@ -10,5 +10,6 @@
     "sourceMap": true,
     "types": ["node", "jest"]
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
 }

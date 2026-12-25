@@ -8,4 +8,6 @@ module.exports = {
   transform: {
     ...tsJestTransformCfg,
   },
+  testTimeout: 30000,
+  testPathIgnorePatterns: ["/dist/"],
 };
