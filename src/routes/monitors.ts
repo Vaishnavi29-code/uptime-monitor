@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { z } from "zod";
 import { pool } from "../db";
 import { requireAuth } from "../auth";
+import { parseTargetUrl } from "../ssrf";
 
 export const monitorsRouter = Router();
 monitorsRouter.use(requireAuth);
@@ -11,10 +12,16 @@ const MAX_MONITORS_PER_USER = 10;
 
 const httpUrl = z
   .string()
-  .url()
   .max(2000)
-  .refine((u) => /^https?:\/\//i.test(u), "Only http and https URLs");
-
+  .refine((u) => {
+    try {
+      parseTargetUrl(u);
+      return true;
+    } catch {
+      return false;
+    }
+  }, "URL not allowed");
+  
 const createSchema = z.object({
   name: z.string().min(1).max(100),
   url: httpUrl,

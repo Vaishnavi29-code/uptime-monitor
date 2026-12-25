@@ -113,3 +113,20 @@ test("rejects bad input", async () => {
     .send({ name: "Fast", url: "https://example.com", interval_seconds: 5 });
   expect(tooFast.status).toBe(400);
 });
+
+test("rejects monitors that point at internal addresses", async () => {
+  const urls = [
+    "http://localhost:3000",
+    "http://127.0.0.1",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://[::1]/",
+    "http://2130706433/",
+  ];
+  for (const url of urls) {
+    const res = await request(app)
+      .post("/monitors")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ name: "Internal", url });
+    expect(res.status).toBe(400);
+  }
+});
