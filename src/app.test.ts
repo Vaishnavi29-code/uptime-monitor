@@ -1,3 +1,8 @@
+jest.mock("./scheduler", () => ({
+  applySchedule: jest.fn(),
+  removeSchedule: jest.fn(),
+}));
+
 import request from "supertest";
 import { buildApp } from "./app";
 import { pool } from "./db";

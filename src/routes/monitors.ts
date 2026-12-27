@@ -4,6 +4,7 @@ import { z } from "zod";
 import { pool } from "../db";
 import { requireAuth } from "../auth";
 import { parseTargetUrl } from "../ssrf";
+import { applySchedule, removeSchedule } from "../scheduler";
 
 export const monitorsRouter = Router();
 monitorsRouter.use(requireAuth);
@@ -66,7 +67,9 @@ monitorsRouter.post("/", async (req, res) => {
      returning *`,
     [userId, d.name, d.url, d.interval_seconds, d.expected_status, d.timeout_ms, slug]
   );
-  return res.status(201).json(result.rows[0]);
+    const monitor = result.rows[0];
+    await applySchedule(monitor);
+    return res.status(201).json(monitor);
 });
 
 monitorsRouter.get("/", async (_req, res) => {
@@ -97,7 +100,8 @@ monitorsRouter.patch("/:id", async (req, res) => {
   if (result.rowCount === 0) {
     return res.status(404).json({ error: "Not found" });
   }
-  return res.json(result.rows[0]);
+    await applySchedule(result.rows[0]);
+    return res.json(result.rows[0]);
 });
 
 monitorsRouter.delete("/:id", async (req, res) => {
@@ -111,5 +115,6 @@ monitorsRouter.delete("/:id", async (req, res) => {
   if (result.rowCount === 0) {
     return res.status(404).json({ error: "Not found" });
   }
+  await removeSchedule(id);
   return res.status(204).send();
 });
