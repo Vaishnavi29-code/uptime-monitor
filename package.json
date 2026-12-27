@@ -10,7 +10,10 @@
     "lint": "eslint .",
     "test": "jest",
     "migrate": "node-pg-migrate -m migrations --envPath .env",
-    "migrate:create": "node-pg-migrate -j sql -m migrations create"
+    "migrate:create": "node-pg-migrate -j sql -m migrations create",
+    "worker": "tsx watch src/worker.ts",
+    "start:worker": "node dist/worker.js"
+
   },
   "keywords": [],
   "author": "",
@@ -18,8 +21,10 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "bullmq": "^6.9.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "node-pg-migrate": "^9.0.1",
     "pg": "^8.23.1",
