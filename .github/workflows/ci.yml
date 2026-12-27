@@ -10,6 +10,7 @@ jobs:
     services:
       postgres:
         image: postgres:16
+      
         env:
           POSTGRES_USER: uptime
           POSTGRES_PASSWORD: uptime
@@ -20,9 +21,13 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
     env:
       DATABASE_URL: postgres://uptime:uptime@localhost:5432/uptime
       JWT_SECRET: ci-only-secret-not-used-anywhere-else-1234567890
+      REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
