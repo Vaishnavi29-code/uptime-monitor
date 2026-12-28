@@ -11,5 +11,5 @@
     "types": ["node", "jest"]
   },
   "include": ["src"],
-  "exclude": ["src/**/*.test.ts"]
+  
 }
