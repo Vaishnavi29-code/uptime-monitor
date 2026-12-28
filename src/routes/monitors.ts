@@ -118,3 +118,43 @@ monitorsRouter.delete("/:id", async (req, res) => {
   await removeSchedule(id);
   return res.status(204).send();
 });
+
+
+async function ownsMonitor(id: number, userId: number): Promise<boolean> {
+  const owned = await pool.query(
+    "select 1 from monitors where id = $1 and user_id = $2",
+    [id, userId]
+  );
+  return (owned.rowCount ?? 0) > 0;
+}
+
+monitorsRouter.get("/:id/incidents", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "Bad id" });
+  if (!(await ownsMonitor(id, res.locals.userId as number))) {
+    return res.status(404).json({ error: "Not found" });
+  }
+  const { rows } = await pool.query(
+    `select id, started_at, resolved_at, cause
+     from incidents where monitor_id = $1
+     order by started_at desc limit 50`,
+    [id]
+  );
+  return res.json(rows);
+});
+
+monitorsRouter.get("/:id/checks", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) return res.status(400).json({ error: "Bad id" });
+  if (!(await ownsMonitor(id, res.locals.userId as number))) {
+    return res.status(404).json({ error: "Not found" });
+  }
+  const limit = Math.min(Math.max(Number(req.query.limit) || 100, 1), 500);
+  const { rows } = await pool.query(
+    `select id, status_code, response_ms, ok, error, checked_at
+     from checks where monitor_id = $1
+     order by checked_at desc limit $2`,
+    [id, limit]
+  );
+  return res.json(rows);
+});

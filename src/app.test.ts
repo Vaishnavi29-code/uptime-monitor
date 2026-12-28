@@ -135,3 +135,34 @@ test("rejects monitors that point at internal addresses", async () => {
     expect(res.status).toBe(400);
   }
 });
+
+
+test("incidents and checks are readable by the owner only", async () => {
+  const created = await request(app)
+    .post("/monitors")
+    .set("Authorization", `Bearer ${token}`)
+    .send({ name: "Readable", url: "https://example.com" });
+  const id = created.body.id;
+
+  const mine = await request(app)
+    .get(`/monitors/${id}/incidents`)
+    .set("Authorization", `Bearer ${token}`);
+  expect(mine.status).toBe(200);
+  expect(mine.body).toEqual([]);
+
+  const checks = await request(app)
+    .get(`/monitors/${id}/checks?limit=10`)
+    .set("Authorization", `Bearer ${token}`);
+  expect(checks.status).toBe(200);
+  expect(Array.isArray(checks.body)).toBe(true);
+
+  const theirs = await request(app)
+    .get(`/monitors/${id}/incidents`)
+    .set("Authorization", `Bearer ${otherToken}`);
+  expect(theirs.status).toBe(404);
+
+  const theirChecks = await request(app)
+    .get(`/monitors/${id}/checks`)
+    .set("Authorization", `Bearer ${otherToken}`);
+  expect(theirChecks.status).toBe(404);
+});
