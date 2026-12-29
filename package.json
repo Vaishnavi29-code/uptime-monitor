@@ -13,7 +13,6 @@
     "migrate:create": "node-pg-migrate -j sql -m migrations create",
     "worker": "tsx watch src/worker.ts",
     "start:worker": "node dist/worker.js"
-
   },
   "keywords": [],
   "author": "",
@@ -24,6 +23,8 @@
     "bullmq": "^6.9.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
     "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "node-pg-migrate": "^9.0.1",
