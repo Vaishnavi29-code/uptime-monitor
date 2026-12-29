@@ -12,7 +12,8 @@
     "migrate": "node-pg-migrate -m migrations --envPath .env",
     "migrate:create": "node-pg-migrate -j sql -m migrations create",
     "worker": "tsx watch src/worker.ts",
-    "start:worker": "node dist/worker.js"
+    "start:worker": "node dist/worker.js",
+    "test:ci": "jest --coverage --ci"
   },
   "keywords": [],
   "author": "",

@@ -38,4 +38,4 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npx node-pg-migrate -m migrations up
-      - run: npm test
+      - run: npm run test:ci

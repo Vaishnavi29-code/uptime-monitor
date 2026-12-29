@@ -128,3 +128,14 @@ test("blocks literal internal addresses with the real rules", async () => {
     expect(result.error).toBe("blocked_target");
   }
 });
+
+
+test("reports a refused connection", async () => {
+  const temp = createServer();
+  await new Promise<void>((resolve) => temp.listen(0, "127.0.0.1", resolve));
+  const closedPort = (temp.address() as AddressInfo).port;
+  await new Promise<void>((resolve) => temp.close(() => resolve()));
+
+  const result = await checkUrl(`http://public.test:${closedPort}/`, {}, deps);
+  expect(result.error).toBe("connection_refused");
+});

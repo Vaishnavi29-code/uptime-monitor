@@ -81,3 +81,18 @@ test("skips monitors that no longer exist", async () => {
   expect(result.skipped).toBe(true);
   expect(check).not.toHaveBeenCalled();
 });
+
+
+test("skips cleanly when the monitor is deleted while its check is running", async () => {
+  const id = await createMonitor();
+  const check = jest.fn().mockImplementation(async () => {
+    await pool.query("delete from monitors where id = $1", [id]);
+    return { statusCode: 200, responseMs: 5, finalUrl: "https://example.com/", error: null };
+  });
+
+  const result = await processCheck(id, { check });
+  expect(result.skipped).toBe(true);
+
+  const { rows } = await pool.query("select 1 from checks where monitor_id = $1", [id]);
+  expect(rows).toHaveLength(0);
+});

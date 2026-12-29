@@ -10,4 +10,14 @@ module.exports = {
   },
   testTimeout: 30000,
   testPathIgnorePatterns: ["/dist/"],
+  collectCoverageFrom: [
+    "src/**/*.ts",
+    "!src/**/*.test.ts",
+    "!src/server.ts",
+    "!src/worker.ts",
+    "!src/tryCheck.ts",
+  ],
+  coverageThreshold: {
+    global: { lines: 92, statements: 91, functions: 86, branches: 78 },
+  },
 };
