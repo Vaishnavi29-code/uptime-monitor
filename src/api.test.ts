@@ -235,3 +235,22 @@ describe("monitor rules", () => {
     expect(removeSchedule).toHaveBeenCalledWith(Number(id));
   });
 });
+
+test("monitors are private by default and can be made public", async () => {
+  const created = await createMonitor();
+  const { rows } = await pool.query("select is_public from monitors where id = $1", [created.id]);
+  expect(rows[0].is_public).toBe(false);
+
+  const patched = await request(app)
+    .patch(`/monitors/${created.id}`)
+    .set(auth())
+    .send({ is_public: true });
+  expect(patched.status).toBe(200);
+  expect(patched.body.is_public).toBe(true);
+
+  const bad = await request(app)
+    .patch(`/monitors/${created.id}`)
+    .set(auth())
+    .send({ is_public: "yes" });
+  expect(bad.status).toBe(400);
+});
