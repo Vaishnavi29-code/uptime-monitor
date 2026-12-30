@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Status</title>
+  <style>
+    :root { color-scheme: light dark; --up: #1a7f37; --down: #cf222e; --paused: #9a6700; --muted: #6e7781; }
+    [hidden] { display: none !important; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { margin-bottom: 0.25rem; }
+    .pill { display: inline-block; padding: 0.15rem 0.75rem; border-radius: 999px; color: #fff; font-weight: 600; }
+    .pill.up { background: var(--up); }
+    .pill.down { background: var(--down); }
+    .pill.paused { background: var(--paused); }
+    .pill.unknown { background: var(--muted); }
+    .stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .stat b { display: block; font-size: 1.5rem; }
+    .stat span, .muted { color: var(--muted); font-size: 0.9rem; }
+    svg { width: 100%; height: 120px; display: block; }
+    .bar { fill: var(--up); }
+    ul { padding-left: 1.25rem; }
+    #error { color: var(--down); }
+  </style>
+</head>
+<body>
+  <p id="error" hidden></p>
+  <main id="content" hidden>
+    <h1 id="name"></h1>
+    <span id="pill" class="pill unknown">Loading</span>
+
+    <div class="stats">
+      <div class="stat"><b id="uptime24">-</b><span>Uptime, last 24 hours</span></div>
+      <div class="stat"><b id="uptime7">-</b><span>Uptime, last 7 days</span></div>
+      <div class="stat"><b id="last">-</b><span>Last checked</span></div>
+    </div>
+
+    <h2>Average response time, last 24 hours</h2>
+    <svg id="chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Response time chart"></svg>
+    <p id="chart-empty" class="muted" hidden>No successful checks in the last 24 hours.</p>
+
+    <h2>Recent incidents</h2>
+    <p id="no-incidents" class="muted">No incidents recorded.</p>
+    <ul id="incidents"></ul>
+  </main>
+  <script src="/assets/status.js"></script>
+</body>
+</html>

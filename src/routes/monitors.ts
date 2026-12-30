@@ -29,6 +29,7 @@ const createSchema = z.object({
   interval_seconds: z.number().int().min(60).max(86400).default(300),
   expected_status: z.number().int().min(100).max(599).default(200),
   timeout_ms: z.number().int().min(1000).max(30000).default(10000),
+  is_public: z.boolean().default(false),
 });
 
 const updateSchema = z
@@ -39,6 +40,7 @@ const updateSchema = z
     expected_status: z.number().int().min(100).max(599),
     timeout_ms: z.number().int().min(1000).max(30000),
     is_active: z.boolean(),
+    is_public: z.boolean(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, "Nothing to update");
@@ -62,10 +64,10 @@ monitorsRouter.post("/", async (req, res) => {
   const slug = crypto.randomBytes(6).toString("hex");
   const result = await pool.query(
     `insert into monitors
-       (user_id, name, url, interval_seconds, expected_status, timeout_ms, slug)
-     values ($1, $2, $3, $4, $5, $6, $7)
+       (user_id, name, url, interval_seconds, expected_status, timeout_ms, slug, is_public)
+     values ($1, $2, $3, $4, $5, $6, $7, $8)
      returning *`,
-    [userId, d.name, d.url, d.interval_seconds, d.expected_status, d.timeout_ms, slug]
+    [userId, d.name, d.url, d.interval_seconds, d.expected_status, d.timeout_ms, slug, d.is_public]
   );
     const monitor = result.rows[0];
     await applySchedule(monitor);
