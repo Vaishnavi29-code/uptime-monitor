@@ -14,7 +14,7 @@ incident tracking, a web dashboard and public status pages.
 - Web dashboard (React) to add, pause and delete monitors, with a response-time chart and incident history
 
 ## Run locally
-Requires Node.js 20+, a PostgreSQL database and a Redis server.
+Requires Node.js 22+, a PostgreSQL database and a Redis server.
 
 ```bash
 npm install
