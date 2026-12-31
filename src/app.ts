@@ -71,6 +71,11 @@ export function buildApp(options: AppOptions = {}) {
   });
   app.use("/assets", express.static(PUBLIC_DIR, { index: false }));
 
+  app.get("/", (_req, res) => {
+    res.redirect("/app/");
+  });
+  app.use("/app", express.static(path.join(PUBLIC_DIR, "app")));
+  
   app.use((_req, res) => {
     res.status(404).json({ error: "Not found" });
   });

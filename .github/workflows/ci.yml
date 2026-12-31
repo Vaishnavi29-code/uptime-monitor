@@ -39,3 +39,6 @@ jobs:
       - run: npm run build
       - run: npx node-pg-migrate -m migrations up
       - run: npm run test:ci
+      - run: npm --prefix web ci
+      - run: npm --prefix web test
+      - run: npm run build:web

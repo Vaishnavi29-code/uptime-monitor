@@ -9,7 +9,7 @@ module.exports = {
     ...tsJestTransformCfg,
   },
   testTimeout: 30000,
-  testPathIgnorePatterns: ["/dist/"],
+  testPathIgnorePatterns: ["/node_modules/","/dist/", "/web/"],
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/**/*.test.ts",

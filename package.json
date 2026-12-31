@@ -13,7 +13,8 @@
     "migrate:create": "node-pg-migrate -j sql -m migrations create",
     "worker": "tsx watch src/worker.ts",
     "start:worker": "node dist/worker.js",
-    "test:ci": "jest --coverage --ci"
+    "test:ci": "jest --coverage --ci",
+    "build:web": "npm --prefix web ci && npm --prefix web run build"
   },
   "keywords": [],
   "author": "",

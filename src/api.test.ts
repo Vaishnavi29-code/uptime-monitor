@@ -254,3 +254,9 @@ test("monitors are private by default and can be made public", async () => {
     .send({ is_public: "yes" });
   expect(bad.status).toBe(400);
 });
+
+test("the root redirects to the dashboard", async () => {
+  const res = await request(app).get("/");
+  expect(res.status).toBe(302);
+  expect(res.headers.location).toBe("/app/");
+});

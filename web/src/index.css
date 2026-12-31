@@ -1,0 +1,41 @@
+:root {
+  color-scheme: light dark;
+  --up: #1a7f37;
+  --down: #cf222e;
+  --paused: #9a6700;
+  --muted: #6e7781;
+  --border: rgba(128, 128, 128, 0.35);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+body { margin: 0; }
+.layout, .auth { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem; }
+.auth { max-width: 380px; }
+.auth form, form.card { display: flex; flex-direction: column; gap: 0.75rem; }
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+label.check { flex-direction: row; align-items: center; gap: 0.5rem; }
+input, select { padding: 0.5rem; font: inherit; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: inherit; }
+button { padding: 0.5rem 0.9rem; font: inherit; border: 0; border-radius: 6px; background: #0969da; color: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary { background: transparent; color: inherit; border: 1px solid var(--border); }
+button.danger { background: var(--down); }
+button.link { background: none; color: #0969da; padding: 0.5rem 0; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.between { justify-content: space-between; }
+.columns { display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .columns { grid-template-columns: 1fr; } }
+.list { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; text-align: left; background: transparent; color: inherit; border: 1px solid var(--border); }
+.item.active { border-color: #0969da; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.25rem; }
+.stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; }
+.stats b { display: block; font-size: 1.3rem; }
+.stats span, .muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.pill { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.pill.up { background: var(--up); }
+.pill.down { background: var(--down); }
+.pill.paused { background: var(--paused); }
+.pill.unknown { background: var(--muted); }
+.error { color: var(--down); }
+h1, h2, h3 { margin: 0.25rem 0; }
