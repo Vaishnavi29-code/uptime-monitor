@@ -14,7 +14,8 @@
     "worker": "tsx watch src/worker.ts",
     "start:worker": "node dist/worker.js",
     "test:ci": "jest --coverage --ci",
-    "build:web": "npm --prefix web ci && npm --prefix web run build"
+    "build:web": "npm --prefix web ci && npm --prefix web run build",
+    "retention": "tsx src/retentionCli.ts"
   },
   "keywords": [],
   "author": "",
