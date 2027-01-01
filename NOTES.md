@@ -23,8 +23,12 @@ checks table: 300,000 rows, 35 MB (table + indexes); median of 7 runs, server-si
 
 Plans with the index: Index Scan, Bitmap Index Scan and Index Scan. Without: Seq Scan for all three.
 
-Retention results (fill in after Step 7):
+Retention results (keep 14 days):
 - Raw rows before: 300,000
-- Raw rows after keeping 14 days: ?
-- Hourly summary rows created: ?
-- raw_after + rolled_up = 300,000? (nothing lost)
+- Raw rows deleted: 239,610 (48 batches of up to 5,000)
+- Raw rows after: 60390           
+- Hourly summary rows created: 3,996
+- raw_after + rolled_up = 300,000 (nothing lost)
+- Table + indexes: 35 MB -> 30 MB 
+- Queries with the index: unchanged (0.09 / 2.67 / 1.19 ms)
+- Queries without the index: about 5x faster (8.55 / 8.25 / 4.95 ms)

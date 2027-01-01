@@ -3,6 +3,7 @@ import IORedis from "ioredis";
 import { config } from "./config";
 
 export const CHECK_QUEUE = "monitor-checks";
+export const RETENTION_JOB = "retention";
 
 // BullMQ workers need maxRetriesPerRequest: null on their Redis connection.
 export function createConnection(): IORedis {

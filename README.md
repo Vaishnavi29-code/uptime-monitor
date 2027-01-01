@@ -12,9 +12,11 @@ incident tracking, a web dashboard and public status pages.
 - Incident and check history through the API
 - Optional public status page per monitor (uptime, response times, incident history), private by default
 - Web dashboard (React) to add, pause and delete monitors, with a response-time chart and incident history
+- Retention: raw checks older than 14 days are rolled into hourly summaries and deleted in batches (RETENTION_RAW_DAYS, RETENTION_ROLLUP_DAYS)
 
 ## Run locally
 Requires Node.js 22+, a PostgreSQL database and a Redis server.
+npm run retention -- 14     # run the retention job once, by hand
 
 ```bash
 npm install

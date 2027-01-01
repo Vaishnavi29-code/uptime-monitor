@@ -1,15 +1,23 @@
 import { Worker } from "bullmq";
 import { processCheck } from "./checkProcessor";
 import { pool } from "./db";
-import { CHECK_QUEUE, closeQueue, createConnection } from "./queue";
-import { syncSchedules } from "./scheduler";
+import { CHECK_QUEUE, RETENTION_JOB, closeQueue, createConnection } from "./queue";
+import { runRetention } from "./retention";
+import { scheduleRetention, syncSchedules } from "./scheduler";
 
 async function main() {
   const connection = createConnection();
 
   const worker = new Worker(
     CHECK_QUEUE,
-    async (job) => processCheck(job.data.monitorId as number),
+    async (job) => {
+      if (job.name === RETENTION_JOB) {
+        const result = await runRetention();
+        console.log("Retention finished", result);
+        return result;
+      }
+      return processCheck(job.data.monitorId as number);
+    },
     { connection, concurrency: 5 }
   );
 
@@ -19,6 +27,7 @@ async function main() {
   worker.on("error", (err) => console.error("Worker error", err));
 
   await syncSchedules();
+  await scheduleRetention();
   console.log("Worker running");
 
   const shutdown = async () => {

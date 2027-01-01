@@ -1,5 +1,5 @@
 import { pool } from "./db";
-import { getCheckQueue } from "./queue";
+import { RETENTION_JOB, getCheckQueue } from "./queue";
 
 const schedulerId = (monitorId: number) => `monitor:${monitorId}`;
 
@@ -26,6 +26,27 @@ export async function scheduleMonitor(
 
 export async function unscheduleMonitor(monitorId: number): Promise<void> {
   await getCheckQueue().removeJobScheduler(schedulerId(monitorId));
+}
+
+export const RETENTION_SCHEDULER_ID = "retention";
+
+// Daily at 20:30 UTC (2:00 AM in India). A cron pattern keeps the time fixed across
+// worker restarts, unlike "every 24 hours", which a restart could keep pushing back.
+export async function scheduleRetention(): Promise<void> {
+  await getCheckQueue().upsertJobScheduler(
+    RETENTION_SCHEDULER_ID,
+    { pattern: "30 20 * * *", tz: "UTC" },
+    {
+      name: RETENTION_JOB,
+      data: {},
+      opts: {
+        attempts: 3,
+        backoff: { type: "exponential", delay: 60_000 },
+        removeOnComplete: 30,
+        removeOnFail: 100,
+      },
+    }
+  );
 }
 
 interface ScheduledMonitor {
@@ -70,7 +91,7 @@ export async function syncSchedules(): Promise<void> {
   const queue = getCheckQueue();
   const existing = await queue.getJobSchedulers(0, -1);
   for (const scheduler of existing) {
-    if (scheduler.key && !wanted.has(scheduler.key)) {
+    if (scheduler.key?.startsWith("monitor:") && !wanted.has(scheduler.key)) {
       await queue.removeJobScheduler(scheduler.key);
     }
   }

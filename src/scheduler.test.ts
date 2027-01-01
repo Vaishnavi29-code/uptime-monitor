@@ -6,6 +6,7 @@ import {
   scheduleMonitor,
   syncSchedules,
   unscheduleMonitor,
+  scheduleRetention
 } from "./scheduler";
 
 const base = 900_000_000 + Math.floor(Math.random() * 1_000_000);
@@ -47,6 +48,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await getCheckQueue().removeJobScheduler("retention");
   for (const id of [monitorId, applyId, orphanId, activeId, pausedId]) {
     await unscheduleMonitor(id);
   }
@@ -126,5 +128,15 @@ describe("syncSchedules", () => {
     await syncSchedules();
     await syncSchedules();
     expect(await countFor(activeId)).toBe(1);
+  });
+});
+
+describe("retention schedule", () => {
+  test("is created once and survives a sync", async () => {
+    await scheduleRetention();
+    await scheduleRetention();
+    await syncSchedules();
+    const keys = await scheduleKeys();
+    expect(keys.filter((k) => k === "retention")).toHaveLength(1);
   });
 });
