@@ -18,6 +18,7 @@ module.exports = {
     "!src/tryCheck.ts",
     "!src/benchmark.ts",
     "!src/retentionCli.ts",
+    "!src/loadtest.ts",
   ],
   coverageThreshold: {
     global: { lines: 92, statements: 91, functions: 86, branches: 78 },

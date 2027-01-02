@@ -44,6 +44,12 @@ npm run build:web
 npm run test:ci             # API tests with coverage
 npm --prefix web test       # dashboard tests
 ```
+## Performance
+Measured with `npx tsx src/loadtest.ts` (check pipeline only; laptop in Delhi, database in Singapore,
+local target server): one worker at concurrency 5 handles about 8 checks/s. With a database pool of 10,
+throughput flattened near concurrency 20; a pool of 20 raised it from 23.5 to 37 checks/s at that level.
+Every run verified that stored checks equal executed checks and that monitor state agrees with open
+incidents. Round trips to the database dominate, so a worker deployed next to it should do better.
 
 ## Security
 - Passwords hashed with bcrypt; JWT auth; generic login errors
